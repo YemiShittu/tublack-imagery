@@ -19,6 +19,9 @@ import portraits3 from '../assets/optimized/portraits3.jpg';
 import weddings1 from '../assets/optimized/weddings1.jpg';
 import weddings2 from '../assets/optimized/weddings2.jpg';
 import weddings3 from '../assets/optimized/weddings3.jpg';
+import weddings4 from '../assets/optimized/weddings4.webp';
+import weddings5 from '../assets/optimized/weddings5.webp';
+import weddings6 from '../assets/optimized/weddings6.webp';
 
 export interface PortfolioItem {
   id: string;
@@ -163,5 +166,26 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     image: couples3,
     aspect: 'tall',
     
+  },
+
+    {
+    id: 'p17',
+    category: 'Weddings',
+    image: weddings4,
+    aspect: 'tall',
+  },
+
+  {
+    id: 'p18',
+    category: 'Weddings',
+    image: weddings5,
+    aspect: 'tall',
+  },
+
+  {
+    id: 'p19',
+    category: 'Weddings',
+    image: weddings6,
+    aspect: 'tall',
   },
 ];

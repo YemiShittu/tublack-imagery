@@ -64,7 +64,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onBookClick }) => {
             aria-label="Tublack Imagery Home"
             className="group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0b1b38] rounded"
           >
-            <BrandLogo className="w-[180px] sm:w-[220px]" />
+            <BrandLogo className="w-[180px] sm:w-[220px] mix-blend-multiply" />
           </a>
 
           {/* Zone 2: Navigation Links (Clean text, subtle hover, no pills) */}

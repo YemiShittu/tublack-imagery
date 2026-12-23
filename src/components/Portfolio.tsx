@@ -89,6 +89,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onSelectPhoto }) => {
               <div className="relative overflow-hidden bg-slate-100">
                 <img
                   src={item.image}
+                  alt={`${item.category} photography by Tublack Imagery`}
                   loading="lazy"
                   decoding="async"
                   className="block w-full h-auto transition-transform duration-500 ease-out group-hover:scale-[1.03]"

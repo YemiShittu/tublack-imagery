@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import {
-  ArrowUpRight,
   CheckCircle2,
   MessageSquare,
   Mail,
@@ -13,6 +12,8 @@ interface ContactFormProps {
   initialService?: string;
 }
 
+const DEFAULT_HOURS = 'Full Day (8-14 hours)';
+
 export const ContactForm: React.FC<ContactFormProps> = ({
   initialService,
 }) => {
@@ -24,13 +25,11 @@ export const ContactForm: React.FC<ContactFormProps> = ({
     preferredDate: '',
     location: '',
     estimatedBudget: '',
-    hours: 'Full Day (8-14 hours)',
+    hours: DEFAULT_HOURS,
     message: '',
   });
 
   const [submitted, setSubmitted] = useState(false);
-  const [submitting, setSubmitting] = useState(false);
-  const [submitError, setSubmitError] = useState('');
   const [errors, setErrors] = useState<Record<string, string>>({});
 
   const validate = () => {
@@ -62,79 +61,46 @@ export const ContactForm: React.FC<ContactFormProps> = ({
     return Object.keys(errs).length === 0;
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const buildWhatsAppUrl = () => {
+    const lines = [
+      'Hello Tublack Imagery! I would like to make a booking enquiry.',
+      '',
+      `*Name:* ${formData.fullName || 'Not specified'}`,
+      `*Email:* ${formData.email || 'Not specified'}`,
+      `*Phone:* ${formData.phone || 'Not specified'}`,
+      `*Shoot Type:* ${formData.shootType}`,
+      `*Preferred Date:* ${formData.preferredDate || 'Not specified'}`,
+      `*Location:* ${formData.location || 'Lagos'}`,
+      `*Budget:* ${formData.estimatedBudget || 'Not specified'}`,
+      `*Duration:* ${formData.hours}`,
+      '',
+      `*Details:* ${
+        formData.message || 'I would like to inquire about booking a shoot.'
+      }`,
+    ];
+
+    return `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(
+      lines.join('\n')
+    )}`;
+  };
+
+  const openWhatsApp = () => {
+    const url = buildWhatsAppUrl();
+    const win = window.open(url, '_blank', 'noopener,noreferrer');
+
+    // Fallback if the browser blocked the popup
+    if (!win) window.location.href = url;
+  };
+
+  // Not async on purpose: mobile browsers (esp. iOS Safari) can block
+  // window.open when it is called after an await.
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
     if (!validate()) return;
 
-    setSubmitting(true);
-    setSubmitError('');
-
-    try {
-      const response = await fetch(
-        'https://api.web3forms.com/submit',
-        {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Accept: 'application/json',
-          },
-          body: JSON.stringify({
-            access_key: import.meta.env.VITE_WEB3FORMS_ACCESS_KEY,
-
-            subject: `New Photography Enquiry - ${formData.shootType}`,
-
-            from_name: formData.fullName,
-            email: formData.email,
-
-            fullName: formData.fullName,
-            phone: formData.phone,
-            shootType: formData.shootType,
-            preferredDate: formData.preferredDate,
-            location: formData.location,
-            estimatedBudget: formData.estimatedBudget,
-            hours: formData.hours,
-            message: formData.message,
-          }),
-        }
-      );
-
-      const result = await response.json();
-
-      if (!result.success) {
-        throw new Error(result.message || 'Submission failed');
-      }
-
-      setSubmitted(true);
-    } catch (error) {
-      console.error('Web3Forms error:', error);
-
-      setSubmitError(
-        'We could not send your enquiry. Please try again or contact us directly on WhatsApp.'
-      );
-    } finally {
-      setSubmitting(false);
-    }
-  };
-
-  const handleWhatsAppDirect = () => {
-    const message = encodeURIComponent(
-      `Hello Tublack Imagery!
-
-Name: ${formData.fullName || 'Prospective Client'}
-Shoot Type: ${formData.shootType}
-Date: ${formData.preferredDate || 'Not specified'}
-Location: ${formData.location || 'Lagos'}
-Details: ${
-        formData.message ||
-        'I would like to inquire about booking a shoot.'
-      }`
-    );
-
-    window.open(
-      `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${message}`,
-      '_blank'
-    );
+    openWhatsApp();
+    setSubmitted(true);
   };
 
   return (
@@ -169,7 +135,7 @@ Details: ${
             <CheckCircle2 className="w-14 h-14 text-emerald-600 mx-auto mb-5" />
 
             <h3 className="font-serif text-2xl sm:text-3xl text-[#0b1b38] font-medium">
-              Enquiry Received
+              Almost There!
             </h3>
 
             <p className="mt-3 text-sm text-slate-600 leading-relaxed">
@@ -177,45 +143,44 @@ Details: ${
               <strong className="text-[#0b1b38]">
                 {formData.fullName}
               </strong>
-              . We have received your details for your upcoming{' '}
+              . We've opened WhatsApp with your{' '}
               <strong className="text-[#1d4ed8]">
                 {formData.shootType}
               </strong>{' '}
-              shoot in Lagos.
+              enquiry. Just tap <strong>Send</strong> in the chat to
+              complete your request.
             </p>
 
             <p className="mt-2 text-xs text-slate-500">
-              We usually respond within 24 hours with package
-              availability and next steps.
+              Didn't open? Use the button below.
             </p>
 
             <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
 
-              {/* WhatsApp */}
+              {/* Reopen WhatsApp */}
               <button
-                onClick={handleWhatsAppDirect}
+                onClick={openWhatsApp}
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 text-xs font-semibold uppercase tracking-wider text-white bg-[#0b1b38] hover:bg-[#142850] rounded transition-colors shadow-sm"
               >
                 <MessageSquare className="w-4 h-4 text-sky-300" />
-                <span>Follow up on WhatsApp</span>
+                <span>Open WhatsApp Again</span>
               </button>
 
               {/* Send Another */}
               <button
                 onClick={() => {
                   setSubmitted(false);
-                  setSubmitError('');
                   setErrors({});
 
                   setFormData({
                     fullName: '',
                     email: '',
                     phone: '',
-                    shootType: 'Wedding',
+                    shootType: initialService || 'Wedding',
                     preferredDate: '',
                     location: '',
                     estimatedBudget: '',
-                    hours: 'Full Day (8-14 hours)',
+                    hours: DEFAULT_HOURS,
                     message: '',
                   });
                 }}
@@ -583,35 +548,20 @@ Details: ${
               </div>
 
               {/* ======================================================
-                  SUBMIT ERROR
-              ====================================================== */}
-              {submitError && (
-                <div className="p-4 bg-red-50 border border-red-200 rounded-lg text-sm text-red-600">
-                  {submitError}
-                </div>
-              )}
-
-              {/* ======================================================
                   SUBMIT CTA
               ====================================================== */}
               <div className="pt-4 flex flex-col sm:flex-row items-center justify-between gap-4">
 
                 <button
                   type="submit"
-                  disabled={submitting}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 text-xs font-semibold tracking-wider uppercase text-white bg-[#0b1b38] hover:bg-[#142850] disabled:opacity-50 transition-all duration-200 rounded shadow-md focus-visible:ring-2 focus-visible:ring-[#0b1b38]"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 text-xs font-semibold tracking-wider uppercase text-white bg-[#0b1b38] hover:bg-[#142850] transition-all duration-200 rounded shadow-md focus-visible:ring-2 focus-visible:ring-[#0b1b38]"
                 >
-                  <span>
-                    {submitting
-                      ? 'Submitting Enquiry...'
-                      : 'Submit Enquiry'}
-                  </span>
-
-                  <ArrowUpRight className="w-4 h-4 text-sky-300" />
+                  <MessageSquare className="w-4 h-4 text-sky-300" />
+                  <span>Send via WhatsApp</span>
                 </button>
 
                 <p className="text-xs text-slate-500 text-center sm:text-right">
-                  Strict privacy. We respect your confidentiality.
+                  Your details are only shared with Tublack Imagery.
                 </p>
               </div>
             </form>
@@ -657,7 +607,8 @@ Details: ${
                 <MessageSquare className="w-4 h-4 text-[#1d4ed8]" />
 
                 <button
-                  onClick={handleWhatsAppDirect}
+                  type="button"
+                  onClick={openWhatsApp}
                   className="text-[#1d4ed8] hover:text-[#0b1b38] hover:underline font-semibold"
                 >
                   Chat directly on WhatsApp

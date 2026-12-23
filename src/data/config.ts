@@ -4,7 +4,7 @@ export const SITE_CONFIG = {
   tagline: 'Photography that tells your story.',
   location: 'Lagos, Nigeria',
   studioAreas: 'Nigeria',
-  email: 'info@tublackimagery.com',
+  email: 'info@tublackimagery.com.ng',
   phoneNumbers: [
     {
       display: '+234 808 427 5652',
@@ -25,6 +25,7 @@ export const SITE_CONFIG = {
   socials: [
     { name: 'Instagram', handle: '@tublackimagery', href: 'https://instagram.com/tublackimagery' },
     { name: 'TikTok', handle: '@tublackimagery', href: 'https://tiktok.com/@tublackimagery' },
+    { name: 'Facebook', handle: 'Tublack Imagery', href: 'https://facebook.com/tublackimagery' },
     { name: 'WhatsApp', handle: '+234 XXXXXXXXXX', href: `https://wa.me/234XXXXXXXXXX` },
   ],
   workingHours: 'Mon - Sun: 8:00 AM - 7:00 PM'

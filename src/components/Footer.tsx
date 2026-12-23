@@ -35,7 +35,7 @@ export const Footer: React.FC = () => {
             {/* Geographic Coverage */}
             <div className="mt-6 flex items-start gap-2 text-xs text-slate-300">
               <MapPin className="w-4 h-4 text-[#60a5fa] shrink-0 mt-0.5" />
-              <span>Studio &amp; on-location sessions across {SITE_CONFIG.studioAreas}</span>
+              <span>Studio &amp; On-Location sessions across {SITE_CONFIG.studioAreas}</span>
             </div>
           </div>
 
@@ -113,7 +113,9 @@ export const Footer: React.FC = () => {
 
         {/* Bottom Bar: Copyright & Back to Top */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-          <p>© 2026 Tublack Imagery. All rights reserved.</p>
+          <p className="text-slate-500">
+            © 2027 Tublack Imagery. All rights reserved.
+          </p>
 
           <button
             onClick={scrollToTop}
