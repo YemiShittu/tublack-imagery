@@ -5,7 +5,7 @@ import { defineConfig } from 'vite';
 
 export default defineConfig(() => {
   return {
-    base: '/tublack-imagery/',
+    base: '/',
 
     plugins: [react(), tailwindcss()],
 
